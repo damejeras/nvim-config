@@ -5,6 +5,19 @@
 vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
 vim.keymap.set({ "v" }, "<leader>y", '"+y', { desc = "Copy to clipboard" })
 vim.keymap.set({ "v" }, "<RightMouse>", '"+y', { desc = "Copy to clipboard" })
+-- A reference to paste into a coding agent: /abs/path:12, or /abs/path:12-20 for a selection.
+vim.keymap.set({ "n", "v" }, "<leader>Y", function()
+	local first, last = vim.fn.line("v"), vim.fn.line(".")
+	if first > last then
+		first, last = last, first
+	end
+	local ref = vim.fn.expand("%:p") .. ":" .. first .. (first ~= last and "-" .. last or "")
+	vim.fn.setreg("+", ref)
+	vim.notify("Copied " .. ref)
+	if vim.fn.mode() ~= "n" then
+		vim.api.nvim_feedkeys(vim.keycode("<Esc>"), "n", false)
+	end
+end, { desc = "Copy file:line reference to clipboard" })
 
 -- Diagnostic keymaps
 vim.keymap.set("n", "<leader>k", function()
