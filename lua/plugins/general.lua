@@ -55,7 +55,6 @@ return {
 		config = function(_, _)
 			-- document existing key chains
 			require("which-key").add({
-				{ "<leader>a", group = "[A]I" },
 				{ "<leader>c", group = "[C]ode" },
 				{ "<leader>d", group = "[D]ebug" },
 				{ "<leader>h", group = "[H]unk" },

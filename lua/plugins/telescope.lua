@@ -40,7 +40,7 @@ return {
 					-- neo-tree pushes any file opened in its window out into another one, and
 					-- that move happens after telescope has placed the cursor, so the jump to
 					-- the matched line is lost. Never hand telescope a window that cannot hold
-					-- a file: neo-tree, the Claude terminal, quickfix and help all have a
+					-- a file: neo-tree, terminals, quickfix and help all have a
 					-- buftype, a normal file window has none.
 					get_selection_window = function()
 						if vim.bo.buftype == "" then
