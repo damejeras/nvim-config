@@ -34,7 +34,7 @@ vim.keymap.set("v", "<RightMouse>", function()
 end, { desc = "Copy file:line reference to clipboard" })
 vim.keymap.set("n", "<RightMouse>", function()
 	local mouse = vim.fn.getmousepos()
-	-- line is 0 on a status line or border, and neo-tree, terminals and the like are not files.
+	-- line is 0 on a status line or border, and the file tree, terminals and the like are not files.
 	if mouse.line == 0 or vim.bo[vim.api.nvim_win_get_buf(mouse.winid)].buftype ~= "" then
 		return
 	end

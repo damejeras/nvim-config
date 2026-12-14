@@ -13,39 +13,29 @@ return {
 		"akinsho/bufferline.nvim",
 		version = "*",
 		dependencies = { "nvim-tree/nvim-web-devicons" },
-		opts = {
-			options = {
-				custom_filter = function(buf_number)
-					if vim.bo[buf_number].filetype == "neo-tree" then
-						return false
-					end
-					return true
-				end,
-			},
-		},
+		opts = {},
 	},
 	{
-		"nvim-neo-tree/neo-tree.nvim",
-		branch = "v3.x",
-		dependencies = {
-			"nvim-lua/plenary.nvim",
-			"MunifTanjim/nui.nvim",
-			"nvim-tree/nvim-web-devicons",
-		},
+		"wadackel/eda.nvim",
+		dependencies = { "nvim-tree/nvim-web-devicons" },
+		-- Eager, so that hijack_netrw is in place when `nvim <dir>` opens the directory.
 		lazy = false,
 		opts = {
-			filesystem = {
-				filtered_items = {
-					visible = true,
-				},
-				follow_current_file = {
-					enabled = true,
-				},
-			},
+			window = { kind = "replace" },
+			hijack_netrw = true,
+			update_focused_file = { enable = true },
+			icon = { provider = "nvim_web_devicons" },
+			-- The default sends deletions to trash-put, which is not installed here.
+			delete_to_trash = false,
 		},
 		keys = {
-			{ "<leader>e", "<cmd>Neotree toggle<cr>", desc = "Toggle file tree" },
-			{ "<leader>E", "<cmd>Neotree reveal<cr>", desc = "File tree at current file" },
+			{
+				"<leader>e",
+				function()
+					require("eda").toggle()
+				end,
+				desc = "Toggle file tree",
+			},
 		},
 	},
 	-- Useful plugin to show you pending keybinds.

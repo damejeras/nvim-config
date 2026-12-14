@@ -37,11 +37,8 @@ return {
 
 			telescope.setup({
 				defaults = {
-					-- neo-tree pushes any file opened in its window out into another one, and
-					-- that move happens after telescope has placed the cursor, so the jump to
-					-- the matched line is lost. Never hand telescope a window that cannot hold
-					-- a file: neo-tree, terminals, quickfix and help all have a
-					-- buftype, a normal file window has none.
+					-- Never hand telescope a window that should not hold a file: the file tree,
+					-- terminals, quickfix and help all have a buftype, a normal file window has none.
 					get_selection_window = function()
 						if vim.bo.buftype == "" then
 							return 0
