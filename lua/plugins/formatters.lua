@@ -16,8 +16,6 @@ return {
 				"buf",
 				"ruff",
 			}),
-			auto_update = false,
-			run_on_start = true,
 		},
 	},
 	{

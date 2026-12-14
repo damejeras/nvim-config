@@ -127,11 +127,8 @@ return {
 		opts = {
 			-- See `:help gitsigns.txt`
 			current_line_blame_opts = {
-				virt_text = true,
 				virt_text_pos = "right_align", -- 'eol' | 'overlay' | 'right_align'
 				delay = 300,
-				ignore_whitespace = false,
-				virt_text_priority = 100,
 			},
 			on_attach = function(bufnr)
 				local gs = package.loaded.gitsigns
