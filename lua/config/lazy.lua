@@ -19,7 +19,6 @@ return function(opts)
 		performance = {
 			rtp = {
 				disabled_plugins = {
-					"netrwPlugin",
 					"rplugin",
 					"tohtml",
 					"tutor",
