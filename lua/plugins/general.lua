@@ -121,7 +121,7 @@ return {
 		dependencies = {
 			{
 				"petertriho/nvim-scrollbar",
-				opts = {},
+				opts = { providers = { gitsigns = true } },
 			},
 		},
 		opts = {
@@ -134,9 +134,6 @@ return {
 				virt_text_priority = 100,
 			},
 			on_attach = function(bufnr)
-				-- Setup scrollbar minimap
-				require("scrollbar.handlers.gitsigns").setup()
-
 				local gs = package.loaded.gitsigns
 
 				local function map(mode, l, r, opts)
